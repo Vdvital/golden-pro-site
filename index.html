@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Golden Pro — Som que domina o ambiente</title>
+<meta name="description" content="Golden Pro: importadora de caixas de som e fones de ouvido. Atacado e revenda." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=10" />
+<script>
+  // Movimento reduzido: aplica o layout estático antes da primeira pintura.
+  // ?estatico na URL força o mesmo modo, para conferir a versão sem movimento.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]estatico\b/.test(location.search)) document.documentElement.classList.add('static-motion');
+</script>
+</head>
+<body>
+
+
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/logo-golden-pro.png" alt="" class="loader-logo" />
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<header class="nav">
+  <a href="#topo" class="nav-brand"><img src="assets/logo-golden-pro.png" alt="Golden Pro" /></a>
+  <nav class="nav-links">
+    <a href="#power-box">Power Box</a>
+    <a href="#party">Torres</a>
+    <a href="#por-dentro">Por dentro</a>
+    <a href="#detalhes">Detalhes</a>
+    <a href="#cores">Cores</a>
+    <a href="#modelos">Modelos</a>
+  </nav>
+  <a href="#contato" class="btn btn-gold magnetic">Seja revendedor</a>
+</header>
+
+<main id="topo">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="power-box">
+    <div class="hero-light" aria-hidden="true"></div>
+
+    <div class="hero-copy">
+      <p class="eyebrow">Importadora de caixas de som e fones de ouvido</p>
+      <h1 class="hero-title">
+        <span class="line"><span>Som que</span></span>
+        <span class="line"><span class="gold">domina</span></span>
+        <span class="line"><span>o ambiente.</span></span>
+      </h1>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-product" id="heroProduct">
+        <img src="assets/p1.png" alt="Caixa de som Golden Pro Power Box II preta" class="hp hp-black" />
+        <img src="assets/p8.png" alt="Caixa de som Golden Pro Power Box II azul" class="hp hp-blue" />
+      </div>
+      <div class="hero-shadow"></div>
+    </div>
+
+    <div class="hero-side">
+      <div class="color-pick">
+        <span class="label">Power Box II</span>
+        <div class="swatches">
+          <button class="sw sw-black is-on" data-c="black" aria-label="Cor preta" aria-pressed="true"></button>
+          <button class="sw sw-blue" data-c="blue" aria-label="Cor azul" aria-pressed="false"></button>
+        </div>
+        <span class="color-name" aria-live="polite">Preta</span>
+      </div>
+    </div>
+
+    <div class="scroll-hint">Role para explorar</div>
+  </section>
+
+
+  <!-- ===== FEATURES Power Box ===== -->
+  <section class="features">
+    <div class="feat-sticky">
+      <div class="feat-product">
+        <img src="assets/p1.png" alt="" />
+      </div>
+      <div class="feat-cards">
+        <article class="feat">
+          <h3>Design que chama atenção</h3>
+          <p>Corpo cilíndrico revestido em tecido, com laterais arredondadas e alça em corda trançada.</p>
+        </article>
+        <article class="feat">
+          <h3>Luz em toda volta</h3>
+          <p>Anéis de luz colorida nas laterais e um arco iluminado no painel de cima.</p>
+        </article>
+        <article class="feat">
+          <h3>Feita para levar</h3>
+          <p>Controles no topo, ao alcance do polegar, e alça para levar a caixa na mão.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PARTY SERIES ===== -->
+  <section class="party" id="party">
+    <div class="party-pin">
+      <div class="party-glow"></div>
+      <div class="party-copy">
+        <p class="eyebrow">Caixas torre</p>
+        <h2 class="party-title">
+          <span class="pt pt-1">Fogo <em>laranja</em></span>
+          <span class="pt pt-2">Energia <em>neon</em></span>
+        </h2>
+        <p class="party-text">
+          <span class="ptx ptx-1">Grade iluminada com efeito de chamas e acabamento em creme e laranja.</span>
+          <span class="ptx ptx-2">A mesma caixa em preto e verde-limão, para quem quer ser visto de longe.</span>
+        </p>
+      </div>
+      <div class="party-stage">
+        <img src="assets/p2.png" alt="Caixa Party Series laranja" class="pp pp-orange" />
+        <img src="assets/p5.png" alt="Caixa Party Series verde" class="pp pp-green" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPLODED ===== -->
+  <section class="exploded" id="por-dentro">
+    <div class="ex-pin">
+      <div class="ex-head">
+        <h2>Engenharia em camadas.</h2>
+      </div>
+      <div class="ex-stage">
+        <img src="assets/p7.png" alt="Vista explodida da caixa de som Golden Pro" class="ex-img" />
+        <img src="assets/p5.png" alt="" aria-hidden="true" class="ex-closed" />
+        <div class="callout c1"><b>Grade em malha</b><span>Cobre toda a frente da caixa</span></div>
+        <div class="callout c2"><b>Camada de luz</b><span>Painel colorido logo atrás da grade</span></div>
+        <div class="callout c3"><b>Três alto-falantes</b><span>Montados na frente, atrás da luz</span></div>
+        <div class="callout c4"><b>Alça de transporte</b><span>Encaixada no topo da estrutura</span></div>
+        <div class="callout c5"><b>Base</b><span>Peça inferior que fecha a estrutura</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRIPOD ===== -->
+  <section class="tripod">
+    <div class="tri-pin">
+      <h2 class="tri-title"><span>Pronta para</span><span>o palco.</span></h2>
+      <div class="tri-stage">
+        <img src="assets/p3.png" alt="Caixa laranja no tripé" class="tri tri-l" />
+        <img src="assets/p4.png" alt="Caixa verde no tripé" class="tri tri-r" />
+      </div>
+      <p class="tri-text">No tripé, a caixa fica na altura do público em festas, eventos e apresentações.</p>
+    </div>
+  </section>
+
+  <!-- ===== POWER BASS 17 ===== -->
+  <section class="splash" id="power-bass">
+    <div class="splash-pin bass">
+      <div class="bass-glow" aria-hidden="true"></div>
+      <div class="bass-stage">
+        <div class="bass-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="assets/powerbass17.webp" alt="Caixa de som Golden Pro Power Bass 17 preta" class="bass-img" />
+        <span class="bass-floor" aria-hidden="true"></span>
+      </div>
+      <div class="splash-copy">
+        <p class="eyebrow">Power Bass 17</p>
+        <h2>Do quintal<br />à beira-mar.</h2>
+        <p class="beach-text">Leve o som para onde a festa estiver.</p>
+      </div>
+    </div>
+  </section>
+
+<!-- ===== ENTREGA: MAPA DO BRASIL ===== -->
+  <section class="spread" id="entrega" aria-labelledby="spreadTitle">
+    <div class="spread-pin">
+      <div class="spread-top">
+        <div class="spread-text">
+          <h2 id="spreadTitle">Entregamos para<br /><span class="gold">todo o Brasil.</span></h2>
+          <p class="spread-sub">Fale com a equipe Golden Pro para conhecer as condições de revenda na sua região.</p>
+        </div>
+        <figure class="br">
+          <svg class="br-map" viewBox="0 0 410 410" role="img" aria-labelledby="brTitle"><title id="brTitle">Mapa do Brasil</title><defs><linearGradient id="brFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d58a" stop-opacity=".22"/><stop offset="1" stop-color="#b8862f" stop-opacity=".08"/></linearGradient></defs><path class="br-shape" d="M145.0 6.0 L149.0 16.0 L147.0 32.0 L159.0 42.0 L180.0 39.0 L195.0 34.0 L205.0 36.0 L216.0 36.0 L229.0 15.0 L235.0 18.0 L242.0 40.0 L246.0 56.0 L260.0 70.0 L273.0 64.0 L291.0 71.0 L302.0 83.0 L325.0 85.0 L345.0 87.0 L360.0 95.0 L373.0 106.0 L391.0 110.0 L397.0 129.0 L395.0 144.0 L388.0 155.0 L375.0 168.0 L361.0 187.0 L355.0 208.0 L353.0 235.0 L342.0 261.0 L335.0 278.0 L325.0 287.0 L313.0 288.0 L295.0 296.0 L281.0 298.0 L265.0 312.0 L259.0 324.0 L258.0 342.0 L247.0 352.0 L235.0 368.0 L224.0 380.0 L211.0 395.0 L210.0 383.0 L189.0 367.0 L169.0 360.0 L185.0 340.0 L205.0 330.0 L207.0 314.0 L199.0 313.0 L202.0 298.0 L191.0 288.0 L187.0 281.0 L166.0 279.0 L167.0 258.0 L163.0 256.0 L164.0 231.0 L161.0 221.0 L143.0 220.0 L141.0 196.0 L126.0 193.0 L115.0 184.0 L101.0 182.0 L92.0 168.0 L91.0 156.0 L77.0 157.0 L59.0 169.0 L40.0 168.0 L39.0 153.0 L23.0 157.0 L13.0 152.0 L7.0 132.0 L16.0 110.0 L35.0 102.0 L46.0 100.0 L51.0 69.0 L47.0 52.0 L53.0 48.0 L67.0 40.0 L77.0 46.0 L89.0 49.0 L103.0 39.0 L111.0 36.0 L105.0 20.0 L118.0 18.0 L133.0 13.0 L138.0 6.0 Z"/><g class="br-dots"><circle class="br-dot" cx="145.0" cy="89.0" r="4"><title>Manaus</title></circle><circle class="br-dot" cx="260.0" cy="72.5" r="4"><title>Belém</title></circle><circle class="br-dot" cx="360.0" cy="95.5" r="4"><title>Fortaleza</title></circle><circle class="br-dot" cx="396.0" cy="138.5" r="4"><title>Recife</title></circle><circle class="br-dot" cx="360.0" cy="187.7" r="4"><title>Salvador</title></circle><circle class="br-dot" cx="266.0" cy="216.0" r="4"><title>Brasília</title></circle><circle class="br-dot" cx="184.0" cy="214.0" r="4"><title>Cuiabá</title></circle><circle class="br-dot" cx="106.0" cy="145.6" r="4"><title>Porto Velho</title></circle><circle class="br-dot" cx="306.0" cy="257.0" r="4"><title>Belo Horizonte</title></circle><circle class="br-dot" cx="313.0" cy="287.0" r="4"><title>Rio de Janeiro</title></circle><circle class="br-dot" cx="279.0" cy="293.0" r="4"><title>São Paulo</title></circle><circle class="br-dot" cx="252.0" cy="312.0" r="4"><title>Curitiba</title></circle><circle class="br-dot" cx="233.0" cy="358.0" r="4"><title>Porto Alegre</title></circle><circle class="br-dot" cx="138.0" cy="30.0" r="4"><title>Boa Vista</title></circle><circle class="br-dot" cx="262.0" cy="160.0" r="4"><title>Palmas</title></circle><circle class="br-dot" cx="199.0" cy="263.0" r="4"><title>Campo Grande</title></circle></g></svg>
+          <figcaption class="br-label"><span class="br-pin" aria-hidden="true"></span>Entregamos para todo o Brasil</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MODELOS: detalhes no estilo vitrine ===== -->
+  <section class="modelos" id="modelos">
+    <div class="modelos-head">
+      <h2>Conheça de perto.</h2>
+    </div>
+    <ul class="md-row">
+      <li class="md-tile">
+        <button class="md-open" type="button" data-model="powerbox" aria-haspopup="dialog">
+          <span class="md-media"><img src="assets/p1.png" alt="Power Box II preta" /></span>
+          <span class="md-name">Power Box II</span>
+          <span class="md-dots" aria-hidden="true"><i style="--c:#1b1b1b"></i><i style="--c:#1e3a78"></i></span>
+          <span class="md-more">Ver detalhes <b aria-hidden="true">+</b></span>
+        </button>
+      </li>
+      <li class="md-tile">
+        <button class="md-open" type="button" data-model="torre" aria-haspopup="dialog">
+          <span class="md-media"><img src="assets/p2.png" alt="Caixa torre laranja" /></span>
+          <span class="md-name">Caixa torre</span>
+          <span class="md-dots" aria-hidden="true"><i style="--c:#f07a12"></i><i style="--c:#b9e21c"></i></span>
+          <span class="md-more">Ver detalhes <b aria-hidden="true">+</b></span>
+        </button>
+      </li>
+      <li class="md-tile">
+        <button class="md-open" type="button" data-model="powerbass" aria-haspopup="dialog">
+          <span class="md-media"><img src="assets/powerbass17.webp" alt="Power Bass 17 preta" /></span>
+          <span class="md-name">Power Bass 17</span>
+          <span class="md-dots" aria-hidden="true"><i style="--c:#1b1b1b"></i></span>
+          <span class="md-more">Ver detalhes <b aria-hidden="true">+</b></span>
+        </button>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== EXPLORE OS DETALHES ===== -->
+  <section class="detalhes" id="detalhes">
+    <div class="dt-grid">
+      <div class="dt-side">
+        <p class="eyebrow">Explore os detalhes</p>
+        <h2>Cada parte tem função.</h2>
+        <ul class="dt-list">
+        <li class="dt-item">
+          <button class="dt-btn" type="button" aria-expanded="true" aria-controls="dt-luz" data-img="assets/p1.png" data-alt="Power Box II com anéis de luz nas laterais"><span>Luz colorida</span><b aria-hidden="true">+</b></button>
+          <div class="dt-panel" id="dt-luz" ><p>Anéis de luz nas laterais e arco iluminado no topo da Power Box II.</p></div>
+        </li>
+        <li class="dt-item">
+          <button class="dt-btn" type="button" aria-expanded="false" aria-controls="dt-camadas" data-img="assets/p7.png" data-alt="Vista explodida da caixa torre"><span>Construção em camadas</span><b aria-hidden="true">+</b></button>
+          <div class="dt-panel" id="dt-camadas" hidden><p>Grade, painel de luz, alto-falantes, alça e base: as peças da caixa torre se encaixam umas nas outras.</p></div>
+        </li>
+        <li class="dt-item">
+          <button class="dt-btn" type="button" aria-expanded="false" aria-controls="dt-tripe" data-img="assets/p3.png" data-alt="Caixa torre laranja montada em tripé"><span>No tripé</span><b aria-hidden="true">+</b></button>
+          <div class="dt-panel" id="dt-tripe" hidden><p>A caixa torre pode ser montada em tripé e ficar na altura do público.</p></div>
+        </li>
+        <li class="dt-item">
+          <button class="dt-btn" type="button" aria-expanded="false" aria-controls="dt-alca" data-img="assets/powerbass17.webp" data-alt="Power Bass 17 com alça superior"><span>Pronta para levar</span><b aria-hidden="true">+</b></button>
+          <div class="dt-panel" id="dt-alca" hidden><p>A Power Bass 17 tem alça superior e controles no topo, à mão na hora de sair.</p></div>
+        </li>
+        </ul>
+      </div>
+      <div class="dt-stage"><img class="dt-img" src="assets/p1.png" alt="Power Box II com anéis de luz nas laterais" /></div>
+    </div>
+  </section>
+
+  <!-- ===== CORES ===== -->
+  <section class="cores" id="cores">
+    <div class="cl-glow" aria-hidden="true"></div>
+    <div class="cl-head"><p class="eyebrow">Cores</p><h2>Escolha a sua.</h2></div>
+    <div class="cl-stage"><img class="cl-img" src="assets/p1.png" alt="Power Box II preta" /></div>
+    <div class="cl-pick">
+      <div class="cl-group" role="group" aria-label="Power Box II"><span>Power Box II</span><button type="button" class="cl-sw" style="--c:#1b1b1b" aria-pressed="true" aria-label="Power Box II Preta" data-img="assets/p1.png" data-glow="rgba(224,178,82,.28)" data-model="Power Box II" data-name="Preta"></button><button type="button" class="cl-sw" style="--c:#1e3a78" aria-pressed="false" aria-label="Power Box II Azul" data-img="assets/p8.png" data-glow="rgba(60,110,230,.35)" data-model="Power Box II" data-name="Azul"></button></div>
+      <div class="cl-group" role="group" aria-label="Caixa torre"><span>Caixa torre</span><button type="button" class="cl-sw" style="--c:#f07a12" aria-pressed="false" aria-label="Caixa torre Laranja" data-img="assets/p2.png" data-glow="rgba(240,122,18,.35)" data-model="Caixa torre" data-name="Laranja"></button><button type="button" class="cl-sw" style="--c:#b9e21c" aria-pressed="false" aria-label="Caixa torre Verde-limão" data-img="assets/p5.png" data-glow="rgba(185,226,28,.32)" data-model="Caixa torre" data-name="Verde-limão"></button></div>
+    </div>
+    <p class="cl-name" aria-live="polite">Power Box II preta</p>
+  </section>
+<dialog class="pd" id="productDialog" aria-labelledby="pdTitle" data-lenis-prevent>
+    <div class="pd-sheet">
+      <button class="pd-close" type="button" aria-label="Fechar detalhes">&times;</button>
+      <div class="pd-stage"><img class="pd-img" src="" alt="" /></div>
+      <div class="pd-info">
+        <p class="eyebrow pd-kicker"></p>
+        <h3 id="pdTitle" class="pd-title"></h3>
+        <div class="pd-colors" role="group" aria-label="Cores"></div>
+        <p class="pd-color-name" aria-live="polite"></p>
+        <h4 class="pd-sub">O que você vê nesta caixa</h4>
+        <ul class="pd-list"></ul>
+        <p class="pd-note">Potência, bateria e conexões: consulte a equipe Golden Pro para a ficha técnica oficial.</p>
+        <a class="btn btn-gold pd-cta" href="#contato">Consultar condições de revenda</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== LINHA ===== -->
+  <section class="linha" id="linha">
+    <div class="linha-head">
+      <h2>Tudo em áudio, direto da fonte.</h2>
+    </div>
+    <ul class="linha-list">
+      <li><h3>Caixas de som</h3><p>Modelos boombox e torres, com iluminação colorida.</p></li>
+      <li><h3>Fones de ouvido</h3><p>Fones de ouvido na nossa linha de importação. Consulte os modelos disponíveis.</p></li>
+      <li><h3>Atacado e revenda</h3><p>Venda para lojistas e revendedores. Fale com a equipe para conhecer as condições.</p></li>
+    </ul>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <!-- Contato: preencha data-whatsapp com o número real (só dígitos, com DDI e DDD, ex.: 55DDDNUMERO).
+       Enquanto estiver vazio, o botão do WhatsApp fica escondido. -->
+  <section class="cta" id="contato" data-whatsapp="">
+    <img src="assets/logo-golden-pro.png" alt="Golden Pro" class="cta-logo" />
+    <h2>Quer revender <span class="gold">Golden Pro</span>?</h2>
+    <p>Fale com nossa equipe para conhecer o catálogo e as condições de revenda.</p>
+    <a class="btn btn-gold btn-lg magnetic cta-whatsapp" href="#contato" target="_blank" rel="noopener" hidden>Chamar no WhatsApp</a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>© <span id="year"></span> Golden Pro, importadora de eletrônicos</span>
+  <span>Caixas de som e fones de ouvido</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="produtos.js?v=5"></script>
+<script src="main.js?v=7"></script>
+</body>
+</html>
