@@ -17,8 +17,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/full.webp" fetchpriority="high">
-<script>/* no celular a caixa abre ligando; sem animação para quem pediu menos movimento */
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&matchMedia('(max-width:760px),(max-aspect-ratio:19/20)').matches&&!location.hash)document.documentElement.classList.add('abre')</script>
+<link rel="preload" as="image" href="img/full2.webp" media="(min-width:761px) and (min-aspect-ratio:19/20)">
+<script>/* a caixa abre ligando; sem animação para quem pediu menos movimento ou chega por um link do meio da página */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash){const r=document.documentElement;r.classList.add('abre');setTimeout(()=>r.classList.remove('abre','abrindo'),7000)}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500&display=swap">
 <style>
 /* A cor vem do produto: laranja da caixa sobre prata, branco e preto. */
@@ -59,7 +60,7 @@ nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}nav a
 .tag{position:absolute;z-index:3;left:0;top:0;opacity:0;font-weight:500;font-size:16px;white-space:nowrap;pointer-events:none}
 #ola{display:contents}#dica{display:none}
 #ent{position:absolute;z-index:3;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none}#ent>*{position:absolute;max-width:none}#noite{background:#0c0d0f}
-.abre #rig{opacity:0}.abre #ola{opacity:0;animation:aparece .3s 5s forwards}@keyframes aparece{to{opacity:1}}
+.abre #rig,.abrindo #rig{opacity:0}.abre #s1,.abre #s1b{opacity:0!important}
 nav b{white-space:nowrap}@media(max-width:350px){nav{gap:12px}nav b{font-size:18px}nav a{font-size:15px}}
 @media(max-width:760px),(max-aspect-ratio:19/20){#hero{height:880vh}
  #ola{display:block;position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:calc(var(--barra) + max(3.6vh,22px))}#ola .say{position:static;max-width:none}
@@ -322,10 +323,10 @@ $('#exps').innerHTML=STOPS.map(s=>`<div class="ex"><h2>${s[1]}</h2><p>${s[2]}</p
 const exs=[...$('#exps').children],stopOf=n=>{const i=STOPS.findIndex(s=>s[0]===n);return i<0?1:i};
 const rig=$('#rig'),im={};
 for(const n of[...PECAS.map(p=>p[0]),'full']){const i=new Image;i.alt='';im[n]=i;rig.append(i)}
-im.full.fetchPriority='high';im.full.src='img/full.webp';
+im.full.fetchPriority='high';im.full.src='img/full.webp';/* trocada por full2 em telas muito nítidas, depois que o tamanho é conhecido */
 /* em tela grande ou muito fina, a tela e o gabinete vêm na versão maior */
 const versao=n=>(n==='grade'||n==='gabinete')&&B[n]*devicePixelRatio>1.12?'2':'';
-const resto=()=>{for(const n in im)if(!im[n].getAttribute('src')){im[n].src=`img/${n+versao(n)}.webp`;im[n].decode().catch(()=>{})}};
+const resto=()=>{if(B.full*devicePixelRatio>1.12&&!im.full.src.includes('full2')){const i=new Image;i.src='img/full2.webp';i.decode().then(()=>{im.full.src=i.src}).catch(()=>{})}for(const n in im)if(!im[n].getAttribute('src')){im[n].src=`img/${n+versao(n)}.webp`;im[n].decode().catch(()=>{})}};
 const pronta=im.full.decode().catch(()=>{});pronta.then(resto);
 /* tela em pé: lugar de cada peça na vista aberta e ordem em que sai */
 const EMPE={alca:[40,-1000,0],gabinete:[70,-455,.12],lateral:[-520,235,.2],disco:[-575,640,.27],grade:[120,790,0]},empe=(n,b)=>{if(EMPE[n])return EMPE[n];const[x,y,w,h]=M[n];return[x+w/2-985,(y+h/2-795)*.9+95,.16+b*.02]};
@@ -630,27 +631,26 @@ const tick=()=>{const g=prog($('#hero'));
   hero(cur);mapa();drawShelf();const v=cargaViva();if(cur!==g||v)requestAnimationFrame(tick);else busy=false};
 const wake=()=>{if(!busy){busy=true;requestAnimationFrame(tick)}};
 addEventListener('scroll',wake,{passive:true});
-/* ---------- abertura no celular: o dragão acende e a câmera se afasta até a caixa inteira ---------- */
-const raiz=document.documentElement,entra=()=>raiz.classList.remove('abre');
+/* ---------- abertura: o dragão acende e a câmera se afasta até a caixa inteira ---------- */
+const raiz=document.documentElement,entra=()=>raiz.classList.remove('abre','abrindo');
 if(raiz.classList.contains('abre')){size();
- const luzes=['apagada','luz','disco'].map(n=>{const i=new Image;i.src=`img/${n}.webp`;return i}),espera=ms=>new Promise(r=>setTimeout(r,ms));
+ const inteira=wide?'img/full2.webp':'img/full.webp',luzes=[...['apagada','luz','disco'].map(n=>`img/${n}.webp`),inteira].map(n=>{const i=new Image;i.src=n;return i}),espera=ms=>new Promise(r=>setTimeout(r,ms));
  Promise.race([Promise.all([pronta,...luzes.map(i=>i.decode()),document.fonts?.ready]).then(()=>1),espera(1800).then(()=>0)]).catch(()=>0).then(ok=>{
-  if(wide||scrollY>10||!ok){entra();if(!ok&&scrollY<10){rig.style.opacity=0;pronta.then(()=>{rig.style.opacity='';rig.animate([{opacity:0,transform:'scale(1.08)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'})})}return}
-  size();const S=2.35,g=K*S,e=document.createElement('div');e.id='ent';e.setAttribute('aria-hidden','true');
-  const f=new Image;f.src='img/full.webp';const noite=document.createElement('div');noite.id='noite';noite.style.cssText=`left:${-3*W}px;top:${-3*H}px;width:${8*W}px;height:${8*H}px`;const d=new Image;d.src='img/disco.webp';e.append(f,d,luzes[0],noite,luzes[1]);
+  if(scrollY>10||!ok){entra();if(!ok&&scrollY<10){rig.style.opacity=0;pronta.then(()=>{rig.style.opacity='';rig.animate([{opacity:0,transform:'scale(1.08)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'})})}return}
+  size();raiz.classList.replace('abre','abrindo');const S=wide?2.15:2.35,cx=wide?W*.69:W*.5,ly0=wide?H*.47:H*.43,g=K*S,e=document.createElement('div');e.id='ent';e.setAttribute('aria-hidden','true');
+  const f=new Image;f.src=inteira;const noite=document.createElement('div');noite.id='noite';noite.style.cssText=`left:${-3*W}px;top:${-3*H}px;width:${8*W}px;height:${8*H}px`;const d=new Image;d.src='img/disco.webp';e.append(f,d,luzes[0],noite,luzes[1]);
   f.style.width=1706*g+'px';d.style.cssText=`left:${88*g}px;top:${243*g}px;width:${308*g}px`;for(const i of luzes.slice(0,2))i.style.cssText=`left:${100*g}px;top:${318*g}px;width:${260*g}px`;
-  const lx=230*g,ly=448*g,x0=W*.5-lx,y0=H*.43-ly,x1=W*.5-853*K,y1=cy0-492*K,pos=(x,y,s)=>`translate(${x}px,${y}px) scale(${s})`,z=1.05;
+  const lx=230*g,ly=448*g,x0=W*.5-lx,y0=ly0-ly,x1=cx-853*K,y1=cy0-492*K,pos=(x,y,s)=>`translate(${x}px,${y}px) scale(${s})`,z=1.05;
   $('#hero .stage').append(e);const A=[],an=(el,q,o)=>{const a=el.animate(q,{fill:'both',...o});A.push(a);return a};
   an(luzes[1],[{opacity:0},{opacity:0,offset:.3},{opacity:.9,offset:.36},{opacity:.12,offset:.46},{opacity:.12,offset:.56},{opacity:1,offset:.64},{opacity:1}],{duration:620});
   an(luzes[0],[{opacity:1},{opacity:1,offset:.98},{opacity:0}],{duration:640});
   an(noite,[{opacity:.56},{opacity:.56,offset:.4},{opacity:0}],{duration:1150,easing:'ease-out'});
   an(luzes[1],[{opacity:1},{opacity:0}],{duration:420,delay:1080,fill:'forwards'});
-  const c=an(e,[{transform:pos(x0,y0,1),easing:'cubic-bezier(.3,.5,.7,1)'},{transform:pos(W*.5-lx*z,H*.43-ly*z,z),offset:.37,easing:'cubic-bezier(.72,0,.1,1)'},{transform:pos(x1,y1,1/S)}],{duration:1750});
-  const ola=$('#ola');ola.style.animation='none';ola.style.opacity=1;
+  const c=an(e,[{transform:pos(x0,y0,1),easing:'cubic-bezier(.3,.5,.7,1)'},{transform:pos(W*.5-lx*z,ly0-ly*z,z),offset:.37,easing:'cubic-bezier(.72,0,.1,1)'},{transform:pos(x1,y1,1/S)}],{duration:1750});
   [$('#s1'),$('#s1b p'),$('#acao')].forEach((t,i)=>an(t,[{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:640,delay:1180+i*90,easing:'cubic-bezier(.2,.8,.2,1)'}));
   const depressa=()=>A.forEach(a=>a.updatePlaybackRate(3)),some=()=>{if(scrollY>4)fim()};let acabou=false;
-  const fim=()=>{if(acabou)return;acabou=true;entra();hero(Math.max(0,cur));e.remove();if(cur<.01)$('#sh').animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-out'});A.forEach(a=>a.cancel());ola.style.animation=ola.style.opacity='';removeEventListener('touchstart',depressa);removeEventListener('scroll',some)};
-  addEventListener('touchstart',depressa,{passive:true});addEventListener('scroll',some,{passive:true});
+  const fim=()=>{if(acabou)return;acabou=true;entra();hero(Math.max(0,cur));e.remove();if(cur<.01)$('#sh').animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-out'});A.forEach(a=>a.cancel());for(const n of['pointerdown','keydown'])removeEventListener(n,depressa);removeEventListener('scroll',some)};
+  for(const n of['pointerdown','keydown'])addEventListener(n,depressa,{passive:true});addEventListener('scroll',some,{passive:true});
   Promise.all(A.map(a=>a.finished)).then(fim,()=>{})})}
 const ro=new ResizeObserver(()=>{size();mede();ct=-1;wake()});ro.observe($('#hero .stage'));size();mede();wake();document.fonts?.ready.then(()=>{size();mede();wake()});
 /* o 3D dos fones e do carregador só entra quando a pessoa chega perto, para não travar a abertura */
