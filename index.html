@@ -39,6 +39,8 @@ a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 /* --barra: quanto a barra do navegador do celular cobre quando está aberta */
 :root{--barra:0px}@supports(height:1lvh){:root{--barra:calc(100lvh - 100svh)}}
+/* foto que ainda não carregou fica invisível: o navegador desenhava um contorno no lugar dela */
+img:not([src]){visibility:hidden!important}
 #svh{position:absolute;width:0;height:100vh;height:100svh;visibility:hidden}
 nav{position:absolute;z-index:9;inset:0 0 auto;height:72px;padding:0 var(--pad);display:flex;align-items:center;gap:clamp(16px,3vw,36px)}
 nav b{font:600 21px "Funnel Display",sans-serif;letter-spacing:-.02em;margin-right:auto}
