@@ -11,6 +11,7 @@ Endereço: https://vdvital.github.io/golden-pro-site/
 - `index.html`: a página inteira (textos, estilo e animações)
 - `mapa.js`: contorno dos estados do mapa do Brasil
 - `img/`: caixa de som, microfones, controle, ícone e a imagem que aparece ao compartilhar o link (`capa.jpg`)
+  - Os arquivos que começam com `hd_` são pedaços em alta definição, usados quando a pessoa dá zoom na caixa. `grade2.webp` e `gabinete2.webp` são as versões grandes para telas muito nítidas.
 - `img/p/`: power banks. Cada modelo tem uma foto por cor (`955-laranja.webp`) e a embalagem de frente e de costas (`955-caixa.webp` e `955-verso.webp`). Os arquivos que começam com `cena-` são da animação do celular.
 
 A lista de power banks (código, capacidade, detalhes e cores) fica em `index.html`, na constante `POWER`.
