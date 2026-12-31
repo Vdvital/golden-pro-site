@@ -1,21 +1,31 @@
-# Golden Pro — site
+# Golden Pro: site
 
-Site de apresentação da Golden Pro, importadora de caixas de som e fones de ouvido.
+Site da Golden Pro, importadora de eletrônicos: caixas de som, fones de ouvido, carregadores e power banks.
 
-Página estática (HTML, CSS e JavaScript), sem etapa de build. Publicada com GitHub Pages a partir da raiz do branch `main`.
+Endereço: https://vdvital.github.io/golden-pro-site/
 
-## Ver localmente
+É uma página estática, sem etapa de build. O GitHub Pages publica o que estiver na raiz do branch `main`.
 
-Abra `index.html` no navegador, ou sirva a pasta com qualquer servidor estático.
-Para ver a versão sem animações, acrescente `?estatico` ao endereço.
+## Arquivos
 
-## Dependências externas (carregadas por CDN)
+- `index.html`: a página inteira (textos, estilo e animações)
+- `mapa.js`: contorno dos estados do mapa do Brasil
+- `img/`: caixa de som, microfones, controle, ícone e a imagem que aparece ao compartilhar o link (`capa.jpg`)
+- `img/p/`: power banks. Cada modelo tem uma foto por cor (`955-laranja.webp`) e a embalagem de frente e de costas (`955-caixa.webp` e `955-verso.webp`). Os arquivos que começam com `cena-` são da animação do celular.
 
-- GSAP 3.12.5 e ScrollTrigger (jsDelivr)
-- Lenis 1.1.13 (jsDelivr)
-- Fontes Anton e Inter (Google Fonts)
+A lista de power banks (código, capacidade, detalhes e cores) fica em `index.html`, na constante `POWER`.
 
-## Contato do WhatsApp
+## Ver no computador
 
-O botão do WhatsApp fica escondido enquanto o atributo `data-whatsapp` da seção `#contato` em `index.html` estiver vazio.
-Preencha com o número oficial (só dígitos, com DDI e DDD) para exibi-lo.
+Na pasta do site, rode `python3 -m http.server` e abra http://localhost:8000
+
+## O que vem de fora
+
+- three.js 0.155.0 (jsDelivr), usado só nos fones e no carregador em 3D
+- Fontes Funnel Display e Funnel Sans (Google Fonts)
+- Mapa do Brasil: svg-maps, licença CC BY 4.0
+
+## Falta colocar
+
+- WhatsApp de vendas
+- Fotos dos fones de ouvido e dos carregadores, que hoje são ilustrações
